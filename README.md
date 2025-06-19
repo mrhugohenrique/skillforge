@@ -2,7 +2,7 @@
 
 A complete CRUD application built with Angular and Jest to manage your professional skills in a smart and organized way.
 
-![SkillForge](https://images.pexels.com/photos/3861958/pexels-photo-3861958.jpeg?auto=compress&cs=tinysrgb&w=1200&h=400&fit=crop)
+![Logo do SkillForge](./src/app/assets/img/SkillForge.png)
 
 ## 🚀 Features
 
@@ -52,7 +52,7 @@ interface Skill {
 ### Installation
 ```bash
 # Clone the repository
-git clone https://github.com/your-username/skillforge.git
+git clone https://github.com/mrhugohenrique/skillforge.git
 
 # Enter the directory
 cd skillforge
@@ -164,26 +164,8 @@ This project is licensed under the MIT License. See the [LICENSE](LICENSE) file 
 
 ## 👨‍💻 Author
 
-**Your Name**  
-- GitHub: [@your-username](https://github.com/your-username)  
-- LinkedIn: [Your Name](https://linkedin.com/in/your-profile)  
-- Email: your.email@example.com  
+**Hugo Henrique**  
+- GitHub: [@mrhugohenrique](https://github.com/mrhugohenrique)  
+- LinkedIn: [Hugo Henrique](https://linkedin.com/in/mrhugo-henrique)  
 
 ---
-
-⭐ If this project helped you, consider giving it a star on GitHub!
-
-## 🎯 Demo
-
-### Main Screen  
-![Dashboard](https://images.pexels.com/photos/3861958/pexels-photo-3861958.jpeg?auto=compress&cs=tinysrgb&w=800)
-
-### Skill Form  
-![Form](https://images.pexels.com/photos/3861958/pexels-photo-3861958.jpeg?auto=compress&cs=tinysrgb&w=800)
-
-### List with Filters  
-![List](https://images.pexels.com/photos/3861958/pexels-photo-3861958.jpeg?auto=compress&cs=tinysrgb&w=800)
-
----
-
-**SkillForge** – Turn your skills into achievements! 🚀

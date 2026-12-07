@@ -16,7 +16,7 @@ A complete CRUD application built with Angular and Jest to manage your professio
 
 ## 🏗️ Technologies Used
 
-- **Angular 20** – Main framework
+- **Angular 19** – Main framework
 - **TypeScript** – Programming language
 - **Jest** – Testing framework
 - **RxJS** – Reactive programming
@@ -166,6 +166,6 @@ This project is licensed under the MIT License. See the [LICENSE](LICENSE) file 
 
 **Hugo Henrique**  
 - GitHub: [@mrhugohenrique](https://github.com/mrhugohenrique)  
-- LinkedIn: [Hugo Henrique](https://linkedin.com/in/mrhugo-henrique)  
+- LinkedIn: [Hugo Henrique](https://www.linkedin.com/in/mrhugohenrique/)  
 
 ---

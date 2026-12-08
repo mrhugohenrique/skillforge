@@ -22,95 +22,89 @@ import { enumValidator } from "../../validators/enum-validator";
   imports: [CommonModule, ReactiveFormsModule],
   template: `
     <div class="card">
-      <h2>{{ isEditMode ? "Edit Skill" : "New Skill" }}</h2>
+      <div class="card-header-row">
+        <h2 class="card-title">
+          {{ isEditMode ? "Editar habilidade" : "Nova habilidade" }}
+        </h2>
+      </div>
 
       <form [formGroup]="skillForm" (ngSubmit)="onSubmit()">
         <div class="form-group">
-          <label class="form-label" for="name">Skill Name *</label>
+          <label class="form-label" for="name">Nome da habilidade</label>
           <input
             type="text"
             id="name"
             class="form-control"
             [class.is-invalid]="isFieldInvalid('name')"
             formControlName="name"
-            placeholder="e.g. Angular, TypeScript, Communication..."
+            placeholder="Ex.: Angular, TypeScript, Docker"
           />
           <div class="invalid-feedback" *ngIf="isFieldInvalid('name')">
             <div *ngIf="skillForm.controls.name?.errors?.['required']">
-              Skill name is required
+              Informe o nome da habilidade
             </div>
             <div *ngIf="skillForm.controls.name?.errors?.['minlength']">
-              Name must be at least 2 characters
+              Mínimo de 2 caracteres
             </div>
             <div *ngIf="skillForm.controls.name?.errors?.['maxlength']">
-              Name must be at most 50 characters
+              Máximo de 50 caracteres
             </div>
           </div>
         </div>
 
         <div class="row">
-          <div class="col-md-6">
+          <div>
             <div class="form-group">
-              <label class="form-label" for="category">Category *</label>
+              <label class="form-label" for="category">Categoria</label>
               <select
                 id="category"
                 class="form-control"
                 [class.is-invalid]="isFieldInvalid('category')"
                 formControlName="category"
               >
-                <option value="">Select a category</option>
+                <option value="">Selecione uma categoria</option>
                 <option *ngFor="let category of categories" [value]="category">
                   {{ category }}
                 </option>
               </select>
               <div class="invalid-feedback" *ngIf="isFieldInvalid('category')">
-                Category is required
+                Selecione uma categoria
               </div>
             </div>
           </div>
 
-          <div class="col-md-6">
+          <div>
             <div class="form-group">
-              <label class="form-label" for="level">Level *</label>
+              <label class="form-label" for="level">Nível</label>
               <select
                 id="level"
                 class="form-control"
                 [class.is-invalid]="isFieldInvalid('level')"
                 formControlName="level"
               >
-                <option value="">Select a level</option>
+                <option value="">Selecione um nível</option>
                 <option *ngFor="let level of levels" [value]="level">
                   {{ level }}
                 </option>
               </select>
               <div class="invalid-feedback" *ngIf="isFieldInvalid('level')">
-                Level is required
+                Selecione um nível
               </div>
             </div>
           </div>
         </div>
 
-        <div
-          class="form-actions"
-          style="display: flex; gap: 1rem; justify-content: flex-end; margin-top: 2rem;"
-        >
+        <div class="form-actions">
           <button type="button" class="btn btn-secondary" (click)="onCancel()">
-            <i class="fas fa-times"></i>
-            Cancel
+            Cancelar
           </button>
           <button
             type="submit"
             class="btn btn-primary"
             [disabled]="skillForm.invalid || isSubmitting"
           >
-            <i
-              class="fas"
-              [class.fa-save]="!isSubmitting"
-              [class.fa-spinner]="isSubmitting"
-              [class.fa-spin]="isSubmitting"
-            ></i>
             {{
-              isSubmitting ? "Saving..." : isEditMode ? "Update" : "Save"
+              isSubmitting ? "Salvando" : isEditMode ? "Atualizar" : "Salvar"
             }}
           </button>
         </div>

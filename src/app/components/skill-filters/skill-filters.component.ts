@@ -9,19 +9,14 @@ import { SkillFilters, SkillCategory, SkillLevel } from "../../models/skill";
   imports: [CommonModule, FormsModule],
   template: `
     <div class="card">
-      <h3 style="margin-bottom: 1.5rem;">
-        <i class="fas fa-filter"></i>
-        Filtros
-      </h3>
-
       <div class="filters">
         <div class="filter-group">
-          <label class="form-label" for="search">Buscar por nome</label>
+          <label class="form-label" for="search">Buscar</label>
           <input
             type="text"
             id="search"
             class="form-control"
-            placeholder="Digite o nome da habilidade..."
+            placeholder="Nome da habilidade"
             [(ngModel)]="filters.search"
             (input)="onFiltersChange()"
           />
@@ -57,7 +52,7 @@ import { SkillFilters, SkillCategory, SkillLevel } from "../../models/skill";
           </select>
         </div>
 
-        <div class="filter-group" style="display: flex; align-items: end;">
+        <div>
           <button
             type="button"
             class="btn btn-secondary"
@@ -65,7 +60,7 @@ import { SkillFilters, SkillCategory, SkillLevel } from "../../models/skill";
             [disabled]="!hasActiveFilters()"
           >
             <i class="fas fa-times"></i>
-            Limpar Filtros
+            Limpar
           </button>
         </div>
       </div>

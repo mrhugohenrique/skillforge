@@ -22,73 +22,43 @@ import {
     SkillFiltersComponent,
   ],
   template: `
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <i class="fas fa-hammer"></i>
+          </span>
+          <span class="brand-name">SkillForge</span>
+        </div>
+        <span class="brand-meta tabular">{{ totalSkills }} habilidades</span>
+      </div>
+    </header>
+
     <div class="container">
-      <header class="header">
-        <h1>
-          <i class="fas fa-hammer"></i>
-          SkillForge
-        </h1>
-        <p>Gerencie suas habilidades profissionais de forma inteligente</p>
-      </header>
+      <div class="page-header">
+        <h1>Inventário de habilidades</h1>
+        <p>Catalogação e nível de domínio técnico por especialidade</p>
+      </div>
 
-      <div
-        class="dashboard-stats"
-        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem;"
-      >
-        <div
-          class="stat-card card"
-          style="text-align: center; padding: 1.5rem;"
-        >
-          <i
-            class="fas fa-graduation-cap"
-            style="font-size: 2rem; color: #667eea; margin-bottom: 0.5rem;"
-          ></i>
-          <h3 style="margin: 0; font-size: 2rem; color: #333;">
-            {{ totalSkills }}
-          </h3>
-          <p style="margin: 0; color: #6c757d;">Total de Habilidades</p>
+      <div class="dashboard-stats">
+        <div class="stat-card">
+          <div class="stat-label">Total</div>
+          <div class="stat-value">{{ totalSkills }}</div>
         </div>
 
-        <div
-          class="stat-card card"
-          style="text-align: center; padding: 1.5rem;"
-        >
-          <i
-            class="fas fa-laptop-code"
-            style="font-size: 2rem; color: #28a745; margin-bottom: 0.5rem;"
-          ></i>
-          <h3 style="margin: 0; font-size: 2rem; color: #333;">
-            {{ categoryStats["Frontend"] || 0 }}
-          </h3>
-          <p style="margin: 0; color: #6c757d;">Frontend</p>
+        <div class="stat-card">
+          <div class="stat-label">Frontend</div>
+          <div class="stat-value">{{ categoryStats["Frontend"] || 0 }}</div>
         </div>
 
-        <div
-          class="stat-card card"
-          style="text-align: center; padding: 1.5rem;"
-        >
-          <i
-            class="fas fa-server"
-            style="font-size: 2rem; color: #dc3545; margin-bottom: 0.5rem;"
-          ></i>
-          <h3 style="margin: 0; font-size: 2rem; color: #333;">
-            {{ categoryStats["Backend"] || 0 }}
-          </h3>
-          <p style="margin: 0; color: #6c757d;">Backend</p>
+        <div class="stat-card">
+          <div class="stat-label">Backend</div>
+          <div class="stat-value">{{ categoryStats["Backend"] || 0 }}</div>
         </div>
 
-        <div
-          class="stat-card card"
-          style="text-align: center; padding: 1.5rem;"
-        >
-          <i
-            class="fas fa-cogs"
-            style="font-size: 2rem; color: #ffc107; margin-bottom: 0.5rem;"
-          ></i>
-          <h3 style="margin: 0; font-size: 2rem; color: #333;">
-            {{ categoryStats["DevOps"] || 0 }}
-          </h3>
-          <p style="margin: 0; color: #6c757d;">DevOps</p>
+        <div class="stat-card">
+          <div class="stat-label">DevOps</div>
+          <div class="stat-value">{{ categoryStats["DevOps"] || 0 }}</div>
         </div>
       </div>
 

@@ -9,33 +9,26 @@ import { getCategoryLabel, getLevelLabel } from "../../utils/skill-labels";
   imports: [CommonModule],
   template: `
     <div class="card">
-      <div
-        class="card-header"
-        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;"
-      >
-        <h2 style="margin: 0;">
-          <i class="fas fa-list"></i>
-          Minhas Habilidades
-          <span
-            class="badge badge-primary"
-            style="margin-left: 0.5rem; background: #667eea; color: white;"
-          >
-            {{ skills.length }}
-          </span>
+      <div class="card-header-row">
+        <h2 class="card-title">
+          <span>Habilidades</span>
+          <span class="count-pill">{{ skills.length }}</span>
         </h2>
         <button class="btn btn-primary" (click)="onAddSkill()">
           <i class="fas fa-plus"></i>
-          Nova Habilidade
+          Nova habilidade
         </button>
       </div>
 
       <div *ngIf="skills.length === 0" class="empty-state">
-        <i class="fas fa-graduation-cap"></i>
-        <h3>Nenhuma habilidade encontrada</h3>
-        <p>Comece adicionando suas primeiras habilidades!</p>
+        <div class="empty-icon">
+          <i class="fas fa-graduation-cap"></i>
+        </div>
+        <h3>Nenhuma habilidade cadastrada</h3>
+        <p>Adicione uma habilidade para começar o inventário</p>
         <button class="btn btn-primary" (click)="onAddSkill()">
           <i class="fas fa-plus"></i>
-          Adicionar Primeira Habilidade
+          Adicionar habilidade
         </button>
       </div>
 
@@ -51,12 +44,9 @@ import { getCategoryLabel, getLevelLabel } from "../../utils/skill-labels";
             </tr>
           </thead>
           <tbody>
-            <tr
-              *ngFor="let skill of skills; trackBy: trackBySkillId"
-              class="fade-in"
-            >
+            <tr *ngFor="let skill of skills; trackBy: trackBySkillId">
               <td>
-                <strong>{{ skill.name }}</strong>
+                <span style="font-weight: 500;">{{ skill.name }}</span>
               </td>
               <td>
                 <span
@@ -69,6 +59,7 @@ import { getCategoryLabel, getLevelLabel } from "../../utils/skill-labels";
                       skill.category === SkillCategory.SoftSkill
                   }"
                 >
+                  <span class="dot" aria-hidden="true"></span>
                   {{ getCategoryLabel(skill.category) }}
                 </span>
               </td>
@@ -85,13 +76,11 @@ import { getCategoryLabel, getLevelLabel } from "../../utils/skill-labels";
                   {{ getLevelLabel(skill.level) }}
                 </span>
               </td>
-              <td>
-                <small class="text-muted">
-                  {{ formatDate(skill.createdAt) }}
-                </small>
+              <td class="date-cell">
+                {{ formatDate(skill.createdAt) }}
               </td>
               <td>
-                <div class="action-buttons" style="display: flex; gap: 0.5rem;">
+                <div class="action-buttons">
                   <button
                     class="btn btn-sm btn-secondary"
                     (click)="onEditSkill(skill)"
